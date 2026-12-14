@@ -34,6 +34,11 @@ const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'-]{1,99}$/u;
 const COMPANY_RE = /^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} .,&'()/-]{1,149}$/u;
 const EMAIL_RE = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
 
+// Mirrors CODE_RE / SQL_RE in public/enquiry-validate.php
+const CODE_RE = /javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|<\?|\?>|<%|%>|\$\{|\{\{|\}\}|\bon[a-z]+\s*=\s*["']/i;
+const SQL_RE =
+  /\bunion\s+(?:all\s+)?select\b|\b(?:drop|truncate|alter)\s+table\b|\binsert\s+into\s+\w+\s*(?:\(|values\b)|\bdelete\s+from\s+\w+\s+where\b|\bselect\s+\*\s+from\b|\binformation_schema\b|\bor\s+['"]?\d+['"]?\s*=\s*['"]?\d+|\b(?:sleep|benchmark)\s*\(\s*\d|\bwaitfor\s+delay\b|;\s*--|\/\*[\s\S]*?\*\/|\bxp_cmdshell\b/i;
+
 const findLinks = (text: string) => text.match(LINK_RE) ?? [];
 
 export function phoneError(raw: string): string | undefined {
@@ -94,6 +99,8 @@ export function validateEnquiry(f: EnquiryFields): EnquiryErrors {
     errors.message = 'Please tell us a little more (at least 10 characters).';
   } else if (/<\s*\/?\s*[a-z!][^>]*>/i.test(message) || /\[(url|link|img)\b/i.test(message)) {
     errors.message = 'Please remove HTML or formatting code from your message.';
+  } else if (CODE_RE.test(message) || SQL_RE.test(message)) {
+    errors.message = 'Please remove code or script text from your message.';
   } else if (links.length > 2) {
     errors.message = 'Please include no more than 2 links.';
   } else if (linkHosts.some((h) => URL_SHORTENERS.includes(h))) {

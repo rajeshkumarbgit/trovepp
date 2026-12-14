@@ -1,0 +1,197 @@
+{
+  "seo": {
+    "title": "Trove P&P | Sales Growth & Retail Consulting, Coimbatore",
+    "description": "Scale Up - Sales builds B2B sales systems, dealer and distributor networks and sales teams. Build Retail creates retail brands and store networks. Coimbatore.",
+    "keywords": "sales growth consulting, B2B sales consulting Coimbatore, dealer network expansion, distributor network development, sales team building, retail brand development, retail store network, Build Retail, Scale Up Sales, Trove P&P"
+  },
+  "eyebrow": "Products",
+  "banner": {
+    "src": "assets/banners/products-desktop.jpg",
+    "width": 1700,
+    "height": 900,
+    "alt": "A Trove P&P consultant reviewing plans on a tablet with a team in a warehouse",
+    "headline": [
+      "Building Businesses.",
+      "Enabling Growth.",
+      "Creating Experiences."
+    ],
+    "mobile": {
+      "src": "assets/banners/products-mobile.jpg",
+      "width": 1080,
+      "height": 1350
+    }
+  },
+  "intro": "The Products division brings together two complementary but distinct capabilities. Scale Up - Sales helps businesses build, strengthen and execute their sales operations. Build Retail creates and develops a retail chain brand with a considered product range and a consistent customer experience.",
+  "overview": {
+    "eyebrow": "Overview",
+    "title": "Two offerings. Two routes to business growth.",
+    "cards": [
+      {
+        "tag": "B2B · Channel sales",
+        "name": "Scale Up - Sales",
+        "description": "Strengthen sales strategy, expand channel networks and build structured sales operations.",
+        "cta": "Explore Scale Up - Sales",
+        "target": "scale-up-sales"
+      },
+      {
+        "tag": "Retail brand · Store network",
+        "name": "Build Retail",
+        "description": "Create a retail chain brand through store development, curated third-party products and customer experience.",
+        "cta": "Explore Build Retail",
+        "target": "build-retail"
+      }
+    ]
+  },
+  "comparison": {
+    "title": "How the offerings differ",
+    "columns": [
+      "Offering",
+      "Primary focus",
+      "What it builds"
+    ],
+    "rows": [
+      [
+        "Scale Up - Sales",
+        "Sales expansion and execution",
+        "Sales channels, teams and operating discipline"
+      ],
+      [
+        "Build Retail",
+        "Retail brand and store development",
+        "A retail identity, store network and customer journey"
+      ]
+    ]
+  },
+  "offerings": [
+    {
+      "id": "scale-up-sales",
+      "eyebrow": "Offering one",
+      "name": "Scale Up - Sales",
+      "tagline": "Build stronger sales. Expand your reach. Create sustainable growth.",
+      "tags": [
+        "B2B",
+        "Channel sales",
+        "Sales operations"
+      ],
+      "description": [
+        "Scale Up - Sales focuses on building and strengthening sales operations through strategic planning, channel development and structured execution.",
+        "From establishing distributor, dealer and reseller networks to developing sales teams, managing performance and implementing data-driven strategies, the offering helps businesses create a structured sales ecosystem designed to support growth.",
+        "The approach combines data-driven decision-making with people-centric engagement, so sales expansion is supported by the right strategy, capabilities and execution."
+      ],
+      "coversTitle": "What Scale Up - Sales covers",
+      "covers": [
+        {
+          "title": "Sales strategy and expansion planning",
+          "description": "Define a structured direction for sales growth and expansion."
+        },
+        {
+          "title": "Channel development and partner management",
+          "description": "Build and manage routes to market through relevant channel partners."
+        },
+        {
+          "title": "B2B sales development",
+          "description": "Strengthen business-to-business sales activity and relationship development."
+        },
+        {
+          "title": "Distributor, dealer and reseller network development",
+          "description": "Identify, establish and support channel networks."
+        },
+        {
+          "title": "Sales team recruitment and training",
+          "description": "Build team capability through recruitment and focused development."
+        },
+        {
+          "title": "Performance monitoring and incentive structuring",
+          "description": "Create visibility into performance and align incentives with sales objectives."
+        },
+        {
+          "title": "CRM, analytics and performance tracking",
+          "description": "Use customer and sales information to support informed decisions and follow-through."
+        },
+        {
+          "title": "Sales operations management and execution",
+          "description": "Support the practical coordination and execution of sales activity."
+        }
+      ],
+      "valueTitle": "The value it is designed to create",
+      "values": [
+        "A more structured and coordinated sales operation.",
+        "Stronger channel reach through distributor, dealer and reseller relationships.",
+        "Sales teams with clearer roles, training and performance expectations.",
+        "Better visibility into sales activity through data and performance tracking.",
+        "A people-centric engagement model supported by defined processes."
+      ],
+      "cta": {
+        "text": "Looking to strengthen your sales network or build a more structured sales operation?",
+        "label": "Discuss your sales requirements"
+      }
+    },
+    {
+      "id": "build-retail",
+      "eyebrow": "Offering two",
+      "name": "Build Retail",
+      "tagline": "Building retail experiences that bring products, stories and people together.",
+      "tags": [
+        "Retail brand development",
+        "Store networks",
+        "Omnichannel"
+      ],
+      "description": [
+        "Build Retail is focused on creating and developing a distinctive retail chain brand, built around curated third-party products, meaningful brand storytelling and customer-centred experiences.",
+        "From identifying retail opportunities and developing the brand to selecting locations, planning stores, curating product ranges and establishing operating systems, Build Retail brings together the key elements involved in developing a retail business.",
+        "The concept spans physical stores, digital retail and omnichannel experiences, with the aim of creating a recognisable retail identity and a consistent customer journey."
+      ],
+      "coversTitle": "What Build Retail covers",
+      "covers": [
+        {
+          "title": "Retail brand development and positioning",
+          "description": "Shape the retail brand concept, identity and market position."
+        },
+        {
+          "title": "Retail market research and location selection",
+          "description": "Assess market and location opportunities for store development."
+        },
+        {
+          "title": "Store concept development and planning",
+          "description": "Translate the brand concept into a practical store format and plan."
+        },
+        {
+          "title": "Store design and interior development",
+          "description": "Develop the physical retail environment around the intended customer experience."
+        },
+        {
+          "title": "Third-party product curation and sourcing",
+          "description": "Select and source products from third-party brands and suppliers."
+        },
+        {
+          "title": "Product assortment and merchandising",
+          "description": "Organise the product range and its presentation within the retail environment."
+        },
+        {
+          "title": "Retail operations and store management",
+          "description": "Establish the operational practices needed to run retail stores."
+        },
+        {
+          "title": "E-commerce and digital retail development",
+          "description": "Build digital channels that complement the retail brand."
+        },
+        {
+          "title": "Omnichannel retail integration",
+          "description": "Connect physical and digital touchpoints into a more consistent customer journey."
+        }
+      ],
+      "valueTitle": "The experience Build Retail aims to create",
+      "values": [
+        "A distinctive retail identity with a clear point of view.",
+        "A curated assortment of third-party products.",
+        "Stores designed around the product range and customer experience.",
+        "Meaningful stories that give customers context and connection.",
+        "A consistent experience across physical, digital and omnichannel touchpoints."
+      ],
+      "cta": {
+        "text": "Interested in developing a distinctive retail brand and store network?",
+        "label": "Explore a retail concept"
+      }
+    }
+  ]
+}

@@ -7,6 +7,9 @@
  *
  * Validates the enquiry (see enquiry-validate.php) and emails a branded HTML
  * message (plus plain-text alternative) to TO_EMAIL using PHP mail().
+ * Every accepted enquiry is also saved to STORE_DIR (see storeEnquiry), so a
+ * mail-server failure never loses one, and an identical repeat submission
+ * within a day is not emailed twice.
  * The form can only ever email TO_EMAIL; it never sends anything to the
  * address a visitor types in, so it cannot be used to send phishing mail to others.
  *
@@ -18,8 +21,11 @@ define('TROVE_ENQUIRY', true);
 
 // ---- Configuration ---------------------------------------------------------
 const TO_EMAIL      = 'reachus@trovepp.in';
-const FROM_EMAIL    = 'info@trovepp.in';    // must be a trovepp.in mailbox so SPF/DKIM pass
+const BCC_EMAIL     = 'troveppadmin@gmail.com'; // hidden copy of every enquiry
+const FROM_EMAIL    = 'reachus@trovepp.in';     // must be a trovepp.in mailbox so SPF/DKIM pass
 const FROM_NAME     = 'Trove P&P Website';
+const PHONE_DISPLAY = '+91 93635 64610';        // shown in the visitor's copy
+const ADDRESS       = 'Trichy Road (Above Exide Showroom), Coimbatore, Tamil Nadu';
 const SITE_URL      = 'https://trovepp.in'; // used for the logo inside the email
 const ALLOWED_HOSTS = ['trovepp.in', 'www.trovepp.in', 'localhost', '127.0.0.1'];
 
@@ -32,6 +38,11 @@ const TOKEN_MAX_AGE = 7200;   // seconds: form left open longer must be reloaded
 const LIMIT_PER_IP     = 5;   // enquiries per IP per hour
 const LIMIT_PER_EMAIL  = 3;   // enquiries per sender email per day
 const LIMIT_GLOBAL_DAY = 50;  // enquiries site-wide per day (flood protection)
+const DUPLICATE_WINDOW = 86400; // seconds: the same email + message is only delivered once a day
+
+// Backup copy of every accepted enquiry. Blocked from the web by the .htaccess this
+// script writes into it (and by the site .htaccess); files also refuse to run as pages.
+const STORE_DIR = __DIR__ . '/enquiry-data';
 // -----------------------------------------------------------------------------
 
 // Never print warnings or stack traces to visitors (they reveal server paths); log them instead
@@ -119,9 +130,97 @@ function overLimit(string $key, int $limit, int $window): bool
     }
 }
 
+/** Duplicate guard: true when this exact enquiry was already accepted inside the window. */
+function alreadyReceived(string $key): bool
+{
+    $file = sys_get_temp_dir() . '/trove_enquiry_dup_' . hash('sha256', $key);
+    clearstatcache(true, $file);
+    return is_file($file) && filemtime($file) > time() - DUPLICATE_WINDOW;
+}
+
+function markReceived(string $key): void
+{
+    @touch(sys_get_temp_dir() . '/trove_enquiry_dup_' . hash('sha256', $key));
+}
+
+/**
+ * Append the enquiry to STORE_DIR/enquiries-YYYY-MM.php (one JSON object per line).
+ * The first line of each file stops PHP serving it, and JSON_HEX_TAG keeps visitor
+ * text from ever containing "<?php". Returns false if the store is not writable.
+ */
+function storeEnquiry(array $record): bool
+{
+    if (!is_dir(STORE_DIR) && !@mkdir(STORE_DIR, 0750, true) && !is_dir(STORE_DIR)) {
+        error_log('[trove-enquiry] cannot create ' . STORE_DIR);
+        return false;
+    }
+    $guards = [
+        '.htaccess'  => "Require all denied\n",
+        'index.html' => '',
+    ];
+    foreach ($guards as $name => $body) {
+        if (!is_file(STORE_DIR . '/' . $name)) {
+            @file_put_contents(STORE_DIR . '/' . $name, $body);
+        }
+    }
+    $file = STORE_DIR . '/enquiries-' . date('Y-m') . '.php';
+    $line = json_encode($record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+    if ($line === false) {
+        return false;
+    }
+    $prefix = is_file($file) ? '' : "<?php http_response_code(404); exit; ?>\n";
+    $ok = @file_put_contents($file, $prefix . $line . "\n", FILE_APPEND | LOCK_EX) !== false;
+    if (!$ok) {
+        error_log('[trove-enquiry] cannot write ' . $file);
+    }
+    return $ok;
+}
+
 function encodeHeader(string $text): string
 {
     return '=?UTF-8?B?' . base64_encode($text) . '?=';
+}
+
+/**
+ * Send one HTML + plain-text email from FROM_EMAIL. Every value that reaches a
+ * header is validated first (no line breaks possible); this refuses anyway if
+ * one slips through, so a header can never be injected.
+ *
+ * @param string[] $extraHeaders
+ */
+function sendMail(string $to, string $subject, string $html, string $text, array $extraHeaders): bool
+{
+    foreach (array_merge([$to, $subject], $extraHeaders) as $part) {
+        if (preg_match('/[\r\n\x00]/', $part)) {
+            error_log('[trove-enquiry] refused a mail header containing a line break');
+            return false;
+        }
+    }
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+
+    $boundary = 'trove_' . bin2hex(random_bytes(12));
+    $eol      = "\r\n";
+    $headers  = implode($eol, array_merge([
+        'MIME-Version: 1.0',
+        'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
+        'From: ' . encodeHeader(FROM_NAME) . ' <' . FROM_EMAIL . '>',
+    ], $extraHeaders));
+
+    $body = '--' . $boundary . $eol
+        . 'Content-Type: text/plain; charset=UTF-8' . $eol
+        . 'Content-Transfer-Encoding: base64' . $eol . $eol
+        . chunk_split(base64_encode($text)) . $eol
+        . '--' . $boundary . $eol
+        . 'Content-Type: text/html; charset=UTF-8' . $eol
+        . 'Content-Transfer-Encoding: base64' . $eol . $eol
+        . chunk_split(base64_encode($html)) . $eol
+        . '--' . $boundary . '--';
+
+    // The -f envelope sender improves deliverability; some hosts reject it, so retry without.
+    return @mail($to, encodeHeader($subject), $body, $headers, '-f' . FROM_EMAIL)
+        || @mail($to, encodeHeader($subject), $body, $headers);
 }
 
 // ---- Request checks ----------------------------------------------------------
@@ -180,6 +279,13 @@ if (overLimit('ip:' . $ip, LIMIT_PER_IP, 3600)
     respond(429, ['ok' => false, 'error' => 'We have received several enquiries from you already. Please try again later.']);
 }
 
+// Same person, same message (double click, resubmit after a slow network):
+// it already reached us, so confirm without emailing it a second time
+$duplicateKey = $data['email'] . "\n" . $data['message'];
+if (alreadyReceived($duplicateKey)) {
+    respond(200, ['ok' => true]);
+}
+
 // ---- Send --------------------------------------------------------------------
 
 date_default_timezone_set('Asia/Kolkata');
@@ -187,34 +293,58 @@ $data['submitted'] = date('d M Y, h:i A') . ' IST';
 
 [$html, $text] = renderEnquiryEmail($data, $flags, SITE_URL);
 
-$subject  = ($flags ? '[Review] ' : '') . 'New enquiry: ' . $data['name'] . ' (' . $data['company'] . ')';
-$boundary = 'trove_' . bin2hex(random_bytes(12));
-$eol      = "\r\n";
+$subject = ($flags ? '[Review] ' : '') . 'New enquiry: ' . $data['name'] . ' (' . $data['company'] . ')';
 
-$headers = implode($eol, [
-    'MIME-Version: 1.0',
-    'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
-    'From: ' . encodeHeader(FROM_NAME) . ' <' . FROM_EMAIL . '>',
-    'Reply-To: ' . encodeHeader($data['name']) . ' <' . $data['email'] . '>',
-    'X-Trove-Enquiry: ' . ($flags ? 'review' : 'clean'),
-]);
+// 1. To the team (reachus@ + hidden copy to the admin Gmail). Reply-To is the visitor.
+$sent = sendMail(
+    TO_EMAIL,
+    $subject,
+    $html,
+    $text,
+    [
+        'Bcc: ' . BCC_EMAIL,
+        'Reply-To: ' . encodeHeader($data['name']) . ' <' . $data['email'] . '>',
+        'X-Trove-Enquiry: ' . ($flags ? 'review' : 'clean'),
+    ]
+);
 
-$body = '--' . $boundary . $eol
-    . 'Content-Type: text/plain; charset=UTF-8' . $eol
-    . 'Content-Transfer-Encoding: base64' . $eol . $eol
-    . chunk_split(base64_encode($text)) . $eol
-    . '--' . $boundary . $eol
-    . 'Content-Type: text/html; charset=UTF-8' . $eol
-    . 'Content-Transfer-Encoding: base64' . $eol . $eol
-    . chunk_split(base64_encode($html)) . $eol
-    . '--' . $boundary . '--';
-
-// The -f envelope sender improves deliverability; some hosts reject it, so retry without.
-$sent = @mail(TO_EMAIL, encodeHeader($subject), $body, $headers, '-f' . FROM_EMAIL)
-    || @mail(TO_EMAIL, encodeHeader($subject), $body, $headers);
-
-if (!$sent) {
-    respond(500, ['ok' => false, 'error' => 'Sorry, your enquiry could not be sent right now.']);
+// 2. A copy to the visitor confirming what they sent. Only for clean enquiries,
+// so the form can't be used to deliver suspicious text to someone else's inbox.
+$copySent = false;
+if ($sent && !$flags) {
+    [$copyHtml, $copyText] = renderConfirmationEmail($data, SITE_URL, TO_EMAIL, PHONE_DISPLAY, ADDRESS);
+    $copySent = sendMail(
+        $data['email'],
+        'We received your enquiry - Trove P&P',
+        $copyHtml,
+        $copyText,
+        ['Reply-To: ' . encodeHeader('Trove P&P') . ' <' . TO_EMAIL . '>']
+    );
 }
 
-respond(200, ['ok' => true]);
+if (!$sent) {
+    error_log('[trove-enquiry] mail() failed; enquiry kept in ' . STORE_DIR);
+}
+
+$stored = storeEnquiry([
+    'received' => date('c'),
+    'mailed'   => $sent,
+    'copied'   => $copySent,
+    'flags'    => $flags,
+    'ip'       => $ip,
+    'name'     => $data['name'],
+    'company'  => $data['company'],
+    'email'    => $data['email'],
+    'phone'    => $data['phone'],
+    'interest' => $data['interest'],
+    'message'  => $data['message'],
+]);
+
+// Only fail when the enquiry would otherwise be lost: not emailed AND not saved.
+// The form keeps everything the visitor typed, so they can simply try again.
+if (!$sent && !$stored) {
+    respond(500, ['ok' => false, 'error' => 'Sorry, your enquiry could not be sent right now. Please try again, or email us directly.']);
+}
+
+markReceived($duplicateKey);
+respond(200, ['ok' => true, 'copied' => $copySent]);

@@ -1,0 +1,57 @@
+{
+  "company": {
+    "name": "Trove P&P",
+    "fullName": "Trove P&P · Products and Projects",
+    "slogan": "Beyond Limits. Building Future."
+  },
+  "nav": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "./"
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "href": "products.html"
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "href": "projects.html"
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "href": "people.html"
+    },
+    {
+      "id": "reach-us",
+      "label": "Reach Us",
+      "href": "reach-us.html"
+    }
+  ],
+  "contact": {
+    "eyebrow": "Trove P&P",
+    "visit": {
+      "label": "Visit us",
+      "lines": [
+        "675 – I Floor, Iyer Hospital Stop",
+        "Trichy Road (Above Exide Showroom)",
+        "Coimbatore – 641005"
+      ],
+      "mapQuery": "675 I Floor, Iyer Hospital Stop, Trichy Road, Coimbatore 641005"
+    },
+    "call": {
+      "label": "Call us",
+      "display": "+91 93635 64610",
+      "tel": "+919363564610"
+    },
+    "email": {
+      "label": "Email us",
+      "addresses": [
+        "reachus@trovepp.in"
+      ]
+    }
+  }
+}

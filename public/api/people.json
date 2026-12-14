@@ -1,0 +1,97 @@
+{
+  "seo": {
+    "title": "Trove P&P | Leadership Team – Surya Narayanan TV",
+    "description": "Meet Surya Narayanan TV, Vice President – Transformation Practice at Trove P&P, Coimbatore: organisational development and business transformation.",
+    "keywords": "Surya Narayanan TV, Trove P&P leadership, transformation practice, organisational development expert, business transformation leader Coimbatore"
+  },
+  "hero": {
+    "image": {
+      "src": "assets/banners/people.jpg",
+      "width": 1672,
+      "height": 941,
+      "alt": "A Trove P&P consultant talking through a plan with two colleagues at a meeting table"
+    },
+    "lines": [
+      "People Who Understand.",
+      "Experts Who Make a Difference."
+    ]
+  },
+  "intro": "Meet the leaders driving our vision forward through strategic thinking, industry expertise and a commitment to excellence. Together, they build stronger teams, create lasting value and shape the future of the organisation.",
+  "eyebrow": "Executive Leadership",
+  "members": [
+    {
+      "id": "surya-narayanan-tv",
+      "published": true,
+      "name": "Surya Narayanan TV",
+      "designation": "Vice President – Transformation Practice",
+      "quote": "Build organisations that are not dependent on individuals, but empowered by strong processes, capable people and shared business vision.",
+      "tagline": "Build the framework. Empower the people. Transform the business.",
+      "photo": {
+        "src": "assets/people/surya-narayanan-tv.jpg",
+        "width": 720,
+        "height": 960
+      },
+      "profileTitle": "Leadership Profile",
+      "profile": [
+        "A strategic business leader specialising in organisational development, business transformation and operational excellence. Passionate about building structured organisations through effective processes, strong governance, capable leadership teams and performance-driven cultures.",
+        "Brings a systematic, execution-oriented approach to translating business vision into sustainable operating models that enhance efficiency, accountability and scalability."
+      ],
+      "expertiseTitle": "Areas of Expertise & Competencies",
+      "expertise": [
+        {
+          "title": "Business & Organisational Architecture",
+          "points": [
+            "Designing organisational structures and scalable operating models.",
+            "Establishing functional responsibilities, governance and accountability frameworks."
+          ]
+        },
+        {
+          "title": "Process & Operational Excellence",
+          "points": [
+            "Developing business processes, SOPs and performance measurement systems.",
+            "Driving process improvements, efficiency and standardisation."
+          ]
+        },
+        {
+          "title": "People & Leadership Development",
+          "points": [
+            "Building effective teams and strengthening leadership capabilities.",
+            "Establishing performance management, succession planning and accountability cultures."
+          ]
+        },
+        {
+          "title": "Business Transformation & Execution",
+          "points": [
+            "Translating business strategies into actionable plans.",
+            "Leading cross-functional transformation and change management initiatives.",
+            "Strengthening management systems and driving measurable business outcomes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "member-2",
+      "published": false,
+      "name": "",
+      "designation": ""
+    },
+    {
+      "id": "member-3",
+      "published": false,
+      "name": "",
+      "designation": ""
+    },
+    {
+      "id": "member-4",
+      "published": false,
+      "name": "",
+      "designation": ""
+    },
+    {
+      "id": "member-5",
+      "published": false,
+      "name": "",
+      "designation": ""
+    }
+  ]
+}

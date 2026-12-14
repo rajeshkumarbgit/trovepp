@@ -1,82 +1,90 @@
-import SectionBanner from '../components/SectionBanner';
 import EnquiryForm from '../components/EnquiryForm';
-import { company } from '../data/content';
+import type { ContactContent, ContactDetails } from '../types/content';
 
-const mapQuery = encodeURIComponent(company.address.slice(1).join(', '));
-
-export default function Contact() {
-  return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-[4.75rem]">
-      <SectionBanner id="contact-title" title="Contact Us" eyebrow={company.slogan} />
-
-      <div className="container-site space-y-8 py-10 sm:py-14">
-        <div className="grid gap-8 lg:grid-cols-5">
-          <div className="space-y-6 lg:col-span-2">
-            <div className="card card-underline p-6 sm:p-8">
-              <h3 className="text-xl font-bold">Visit us</h3>
-              <address className="mt-4 not-italic leading-relaxed">
-                {company.address.map((line, i) => (
-                  <span key={line} className={`block ${i === 0 ? 'font-semibold text-brand-green' : ''}`}>
-                    {line}
-                  </span>
-                ))}
-              </address>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary mt-6"
-              >
-                Open in Google Maps
+export default function Contact({ contact, details }: { contact: ContactContent; details: ContactDetails }) {
+  const { visit, call, email } = details;
+  const mapQuery = encodeURIComponent(visit.mapQuery);
+  const blocks = [
+    {
+      label: visit.label,
+      body: (
+        <address className="not-italic">
+          {visit.lines.map((l) => (
+            <span key={l} className="block">
+              {l}
+            </span>
+          ))}
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline mt-3 inline-block font-display text-sm font-semibold text-brand-green"
+          >
+            Open in Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </address>
+      ),
+    },
+    {
+      label: call.label,
+      body: (
+        <a href={`tel:${call.tel}`} className="link-underline text-ink hover:text-brand-green">
+          {call.display}
+        </a>
+      ),
+    },
+    {
+      label: email.label,
+      body: (
+        <ul>
+          {email.addresses.map((e) => (
+            <li key={e}>
+              <a href={`mailto:${e}`} className="link-underline text-ink hover:text-brand-green">
+                {e}
               </a>
-            </div>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+  ];
 
-            <div className="card card-underline p-6 sm:p-8">
-              <h3 className="text-xl font-bold">Call or write to us</h3>
-              <ul className="mt-4 space-y-3">
-                <li>
-                  <a
-                    href={`tel:${company.phone.tel}`}
-                    className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 font-semibold text-brand-green hover:text-brand-gold"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" />
-                    </svg>
-                    {company.phone.display}
-                  </a>
-                </li>
-                {company.emails.map((e) => (
-                  <li key={e}>
-                    <a
-                      href={`mailto:${e}`}
-                      className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 font-semibold text-brand-green hover:text-brand-gold"
-                    >
-                      <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <rect x="3" y="5" width="18" height="14" rx="2" />
-                        <path d="M3 7l9 6 9-6" />
-                      </svg>
-                      {e}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+  return (
+    <section id="reach-us" aria-labelledby="reach-us-title" className="bg-brand-cream">
+      <div className="container-site pb-20 pt-36 sm:pb-28 sm:pt-44">
+        <p className="eyebrow-rule" data-reveal>
+          {contact.eyebrow}
+        </p>
+        <h1 id="reach-us-title" className="display-xl mt-6 text-brand-green" data-reveal="mask">
+          {contact.title}
+        </h1>
+        <p className="lead mt-6 max-w-xl" data-reveal>
+          {contact.intro}
+        </p>
 
-          <div className="card relative p-6 sm:p-8 lg:col-span-3">
-            <h3 className="text-xl font-bold">Send an enquiry</h3>
-            <p className="mb-6 mt-2 text-sm text-slate-600">
-              Start with a capability assessment of your organisation. Tell us where you are today and we will take it from there.
-            </p>
-            <EnquiryForm />
+        <div className="mt-16 grid gap-12 lg:grid-cols-12">
+          <dl className="lg:col-span-5">
+            {blocks.map((b, i) => (
+              <div key={b.label} className="grid gap-2 border-t hairline py-7 sm:grid-cols-[7.5rem_1fr]" data-reveal data-d={Math.min(i, 11)}>
+                <dt className="eyebrow pt-1">{b.label}</dt>
+                <dd className="font-serif text-lg leading-relaxed text-ink">{b.body}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div id="enquiry" className="relative scroll-mt-24 bg-white p-6 shadow-[0_30px_60px_-30px_rgba(28,68,48,0.3)] sm:p-10 lg:col-span-7" data-reveal>
+            <h2 className="font-display text-2xl font-semibold text-brand-green">{contact.formTitle}</h2>
+            <div className="mt-6">
+              <EnquiryForm />
+            </div>
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border-4 border-brand-mint bg-brand-mint">
+        <div className="mt-16 overflow-hidden border hairline" data-reveal>
           <iframe
-            title={`Map showing ${company.name} office`}
+            title="Map showing the Trove P&P office"
             src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
-            className="block h-72 w-full sm:h-96"
+            className="block h-72 w-full grayscale-[40%] sm:h-96"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

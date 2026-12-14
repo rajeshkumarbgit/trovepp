@@ -1,0 +1,112 @@
+{
+  "seo": {
+    "title": "Trove P&P | Sales & Business Consultants in Coimbatore",
+    "description": "Trove P&P is a sales, retail and business transformation consultancy in Coimbatore, Tamil Nadu. We structure sales, expand dealer reach and scale growth.",
+    "keywords": "Trove P&P, business consultants in Coimbatore, sales consulting Coimbatore, business transformation consulting, retail consulting Tamil Nadu, sales process consulting, dealer network development, management consultants Coimbatore"
+  },
+  "hero": {
+    "interval": 6000,
+    "slides": [
+      {
+        "image": {
+          "src": "assets/banners/home.jpg",
+          "width": 1344,
+          "height": 756,
+          "alt": "Two Trove P&P team members in front of a warehouse where a team is loading boxes onto lorries"
+        },
+        "lines": [
+          "Structure Sales.",
+          "Expand Reach.",
+          "Scale Growth."
+        ],
+        "variant": "panel"
+      },
+      {
+        "image": {
+          "src": "assets/banners/home-2.jpg",
+          "width": 1672,
+          "height": 941,
+          "alt": "A Trove P&P consultant presents a profit trend chart and a to-do, in-progress and done board to two colleagues in a meeting room"
+        },
+        "lines": [
+          "Beyond Limits.",
+          "Building Future."
+        ],
+        "variant": "wall"
+      }
+    ]
+  },
+  "points": {
+    "title": "What would make the biggest difference for your team?",
+    "items": [
+      {
+        "icon": "ownership",
+        "title": "Make ownership clear",
+        "copy": "Give every role clear responsibilities, measurable goals and a consistent way to review progress.",
+        "link": {
+          "label": "Clarify roles and expectations",
+          "href": "projects.html#area-people-organisation"
+        }
+      },
+      {
+        "icon": "repeatable",
+        "title": "Make good work repeatable",
+        "copy": "Put consistent hiring, training and recognition practices in place as your team grows.",
+        "link": {
+          "label": "Strengthen your people practices",
+          "href": "projects.html#area-people-organisation"
+        }
+      },
+      {
+        "icon": "leaders",
+        "title": "Build your next line of leaders",
+        "copy": "Connect team goals to business priorities and prepare future leaders through coaching and succession planning.",
+        "link": {
+          "label": "Develop future leaders",
+          "href": "projects.html#area-strategy"
+        }
+      }
+    ]
+  },
+  "approach": {
+    "steps": [
+      "Assess",
+      "Align",
+      "Engage"
+    ],
+    "title": "Start with the priorities that matter to your business",
+    "copy": "We review how your organisation works today, agree on what to tackle first and put the plan into action with your team.",
+    "link": {
+      "label": "See how we work",
+      "href": "projects.html#engagement-models"
+    }
+  },
+  "eyebrow": "Who we are",
+  "intro": "We help businesses grow through two divisions: Products, which builds sales operations and retail brands, and Projects, which turns business requirements into business performance.",
+  "divisions": [
+    {
+      "label": "Products",
+      "target": "products.html",
+      "summary": "Two offerings. Two routes to business growth.",
+      "items": [
+        "Scale Up - Sales",
+        "Build Retail"
+      ]
+    },
+    {
+      "label": "Projects",
+      "target": "projects.html",
+      "summary": "Five core areas of business transformation.",
+      "items": [
+        "Transformation Projects",
+        "Transformation Partnerships"
+      ]
+    }
+  ],
+  "closing": {
+    "title": "What would you like to improve first?",
+    "text": "Tell us what’s changing in your business and where your team needs support.",
+    "label": "Start a Conversation",
+    "href": "reach-us.html#enquiry"
+  }
+}

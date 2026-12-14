@@ -1,7 +1,10 @@
 node_modules
 dist
+dist-ssr
 *.local
 .vscode/*
 !.vscode/extensions.json
 *.tsbuildinfo
 public/enquiry-secret.php
+public/enquiry-data/
+*.zip

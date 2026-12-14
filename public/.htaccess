@@ -9,6 +9,14 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
+# Saved enquiries (written by enquiry.php) are private: never served, at any depth
+<IfModule mod_alias.c>
+  RedirectMatch 404 (^|/)enquiry-data(/|$)
+</IfModule>
+<FilesMatch "^enquiries-.*\.php$">
+  Require all denied
+</FilesMatch>
+
 # The enquiry form never needs more than a few KB: refuse big uploads before PHP parses them
 <Files "enquiry.php">
   LimitRequestBody 65536
@@ -26,5 +34,33 @@ Options -Indexes
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # HTTPS only (sent once the SSL certificate is valid): browsers then refuse plain http
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+</IfModule>
+
+# Caching: hashed build files never change, so cache them for a year; pages and
+# the content API are revalidated on every visit so edits show up straight away
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^index-[A-Za-z0-9_-]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# Icon and web app manifest types
+<IfModule mod_mime.c>
+  AddType image/x-icon .ico
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Compress text responses
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml
 </IfModule>

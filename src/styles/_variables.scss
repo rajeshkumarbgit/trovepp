@@ -1,11 +1,16 @@
-// Brand tokens — mirror tailwind.config.js `brand` colors
+// Brand tokens — mirror tailwind.config.js `brand` colors (from the logo)
 $green: #265a40;
 $deep: #1c4430;
+$night: #12301f;
 $sage: #80a58e;
 $gold: #b8925a;
 $sand: #d9b37e;
 $mint: #e8efea;
 $cream: #faf3e7;
+$ink: #1a1f1c;
 
-$header-height: 4.5rem;
-$radius: 0.875rem;
+$hairline: rgba($ink, 0.16);
+$header-height: 5rem;
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+$spring: cubic-bezier(0.34, 1.56, 0.64, 1);

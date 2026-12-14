@@ -1,0 +1,114 @@
+{
+  "seo": {
+    "title": "Trove P&P | Business Transformation Consulting, Coimbatore",
+    "description": "Business transformation projects and partnerships in Coimbatore: strategy, process excellence, people and organisation development, finance and BI.",
+    "keywords": "business transformation consulting Coimbatore, strategy consulting, process excellence, organisation development, HR consulting Coimbatore, finance consulting, business intelligence, transformation partnership, Trove P&P"
+  },
+  "eyebrow": "Projects",
+  "banner": {
+    "src": "assets/banners/projects-desktop.jpg",
+    "width": 1700,
+    "height": 900,
+    "alt": "A Trove P&P consultant presenting cost and profitability analysis to a team",
+    "headline": [
+      "Transforming business",
+      "requirements into",
+      "business performance."
+    ],
+    "mobile": {
+      "src": "assets/banners/projects-mobile.jpg",
+      "width": 1080,
+      "height": 1350
+    }
+  },
+  "lead": "Every organisation has different operational challenges, growth ambitions and transformation needs. We partner with businesses to understand these requirements, develop practical solutions and support their implementation.",
+  "introduction": {
+    "title": "Introduction",
+    "paragraphs": [
+      "Every business has a different set of challenges, ambitions and opportunities. At Trove P&P we approach transformation by partnering with businesses to understand these requirements, develop practical solutions and support their implementation.",
+      "Our Projects division works across five core areas: Strategy & Business Transformation, Operations & Process Excellence, People & Organisation Development, Finance & Financial Operations, and Business Intelligence & Analytics.",
+      "Through an integrated delivery model that combines internal capabilities with specialised external partnerships, we develop solutions aligned with each organisation's requirements."
+    ]
+  },
+  "models": {
+    "title": "Our engagement models",
+    "items": [
+      {
+        "name": "Transformation Projects",
+        "description": "Focused engagements with defined objectives, scope and deliverables."
+      },
+      {
+        "name": "Transformation Partnerships",
+        "description": "Long-term collaborations supporting business development, implementation and continuous improvement."
+      }
+    ]
+  },
+  "areasTitle": "Five core areas",
+  "areasIndexLabel": "Catalogue index",
+  "areas": [
+    {
+      "number": "01",
+      "id": "strategy",
+      "title": "Strategy & Business Transformation",
+      "services": [
+        "Business assessment and gap analysis",
+        "Business model development",
+        "Strategic planning and restructuring",
+        "Growth and expansion strategies",
+        "Transformation roadmaps"
+      ]
+    },
+    {
+      "number": "02",
+      "id": "operations",
+      "title": "Operations & Process Excellence",
+      "services": [
+        "Business process assessment",
+        "Process optimisation and redesign",
+        "Standard operating procedures (SOPs)",
+        "Workflow development",
+        "Operational efficiency and productivity improvement"
+      ]
+    },
+    {
+      "number": "03",
+      "id": "people-organisation",
+      "title": "People & Organisation Development",
+      "services": [
+        "Organisational structure and design",
+        "Workforce planning",
+        "Recruitment and talent development",
+        "Employee training and capability building",
+        "Performance management frameworks"
+      ]
+    },
+    {
+      "number": "04",
+      "id": "finance",
+      "title": "Finance & Financial Operations",
+      "services": [
+        "Financial planning and budgeting",
+        "Financial reporting and management accounts",
+        "Cost and profitability analysis",
+        "Cash-flow and working-capital management",
+        "Financial process improvement"
+      ]
+    },
+    {
+      "number": "05",
+      "id": "analytics",
+      "title": "Business Intelligence & Analytics",
+      "services": [
+        "Business intelligence and dashboards",
+        "Sales and financial analytics",
+        "Operational performance analytics",
+        "KPI monitoring and reporting",
+        "Business forecasting and decision support"
+      ]
+    }
+  ],
+  "cta": {
+    "text": "Tell us about your requirements and we will shape the right engagement.",
+    "label": "Discuss your project"
+  }
+}

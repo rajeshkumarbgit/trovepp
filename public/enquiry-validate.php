@@ -19,10 +19,13 @@ if (!defined('TROVE_ENQUIRY')) {
 const OWN_DOMAINS = ['trovepp.in'];
 
 const INTERESTS = [
-    'Capability assessment',
-    'Phase 1: Stabilize & Sustain',
-    'Phase 2: Organize & Optimize',
-    'Phase 3: Perform & Progress',
+    'Scale Up - Sales',
+    'Build Retail',
+    'Strategy & Business Transformation',
+    'Operations & Process Excellence',
+    'People & Organisation Development',
+    'Finance & Financial Operations',
+    'Business Intelligence & Analytics',
     'Not sure yet',
 ];
 
@@ -51,6 +54,12 @@ const SUSPICIOUS_PHRASES = [
 const INVISIBLE_RE = '/[\x{00AD}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{2069}\x{FEFF}]/u';
 
 /** Explicit links (http/www) and bare domains such as example.com/path. */
+// Script, template and SQL injection attempts. There is no database and every value
+// is escaped in the email, so these are harmless here; they are refused because no
+// genuine enquiry contains them.
+const CODE_RE = '~javascript\s*:|vbscript\s*:|data\s*:\s*text/html|<\?|\?>|<%|%>|\$\{|\{\{|\}\}|\bon[a-z]+\s*=\s*["\']~i';
+const SQL_RE  = '~\bunion\s+(?:all\s+)?select\b|\b(?:drop|truncate|alter)\s+table\b|\binsert\s+into\s+\w+\s*(?:\(|values\b)|\bdelete\s+from\s+\w+\s+where\b|\bselect\s+\*\s+from\b|\binformation_schema\b|\bor\s+[\'"]?\d+[\'"]?\s*=\s*[\'"]?\d+|\b(?:sleep|benchmark)\s*\(\s*\d|\bwaitfor\s+delay\b|;\s*--|/\*.*?\*/|\bxp_cmdshell\b~is';
+
 const LINK_RE = '~\b(?:https?://|www\.)[^\s<>"]+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|info|biz|io|co|in|xyz|top|online|site|club|ru|cn|link|click|app|me|ly|gl|cc|at|id)\b(?:/[^\s<>"]*)?~i';
 
 // ---- Fail-closed regex helpers -------------------------------------------------
@@ -252,6 +261,8 @@ function validateEnquiry(): array
         $errors['message'] = 'Please tell us a little more (at least 10 characters).';
     } elseif (rxMatch('/<\s*\/?\s*[a-z!][^>]*>/i', $message) || rxMatch('/\[(url|link|img)\b/i', $message)) {
         $errors['message'] = 'Please remove HTML or formatting code from your message.';
+    } elseif (rxMatch(CODE_RE, $message) || rxMatch(SQL_RE, $message)) {
+        $errors['message'] = 'Please remove code or script text from your message.';
     } elseif ($linkCount > 2) {
         $errors['message'] = 'Please include no more than 2 links.';
     } else {
