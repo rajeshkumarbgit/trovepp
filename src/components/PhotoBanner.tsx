@@ -17,25 +17,18 @@ export default function PhotoBanner({
   id,
   variant = 'panel',
   wallColour = 'bg-brand-green',
-  level = 'h1',
-  reveal = true,
 }: {
   hero: PhotoHero;
-  id?: string;
+  id: string;
   variant?: 'panel' | 'wall';
   /** Background behind the text on small screens (match the photo's wall for "wall") */
   wallColour?: string;
-  /** Heading level: only the first banner on a page is the h1 */
-  level?: 'h1' | 'h2';
-  /** Scroll-in animations (off for carousel slides that start off screen) */
-  reveal?: boolean;
 }) {
   const { image, lines, button } = hero;
   const panel = variant === 'panel';
-  const Heading = level;
   return (
     <div className={`relative ${wallColour}`}>
-      <div data-reveal={reveal ? 'wipe' : undefined}>
+      <div data-reveal="wipe">
         <img
           src={image.src}
           alt={image.alt}
@@ -43,7 +36,6 @@ export default function PhotoBanner({
           height={image.height}
           loading="eager"
           decoding="async"
-          draggable={false}
           className="block h-auto w-full"
         />
       </div>
@@ -58,17 +50,17 @@ export default function PhotoBanner({
           className={`relative px-5 py-10 sm:px-10 sm:py-14 ${
             panel ? 'lg:w-[44%] lg:bg-brand-green lg:py-[clamp(2rem,3.2vw,3.5rem)] lg:pl-[6%] lg:pr-8' : 'lg:py-0 lg:pl-[12%] lg:pr-0'
           }`}
-          data-reveal={reveal ? 'fade' : undefined}
+          data-reveal="fade"
         >
           {/* Sand rule; on the panel it runs past the box top and bottom like the Products artwork */}
           <span
             aria-hidden="true"
-            className={`${reveal ? 'reveal-grow-y ' : ''}absolute bottom-10 left-5 top-10 w-[3px] bg-brand-sand sm:bottom-14 sm:left-10 sm:top-14 ${
+            className={`reveal-grow-y absolute bottom-10 left-5 top-10 w-[3px] bg-brand-sand sm:bottom-14 sm:left-10 sm:top-14 ${
               panel ? 'lg:-bottom-6 lg:-top-6 lg:left-[3%]' : 'lg:bottom-0 lg:left-[5%] lg:top-0'
             }`}
           />
           <div className="pl-6 sm:pl-8 lg:pl-0">
-            <Heading
+            <h1
               id={id}
               className="font-display text-[clamp(1.5rem,6.4vw,2.25rem)] font-normal uppercase leading-[1.25] tracking-[0.01em] text-white lg:text-[clamp(1.625rem,2.1vw,2.75rem)]"
             >
@@ -78,7 +70,7 @@ export default function PhotoBanner({
                   {i < lines.length - 1 && ' '}
                 </span>
               ))}
-            </Heading>
+            </h1>
             {button && (
               <a href={button.href} className="btn-sand mt-8">
                 {button.label}

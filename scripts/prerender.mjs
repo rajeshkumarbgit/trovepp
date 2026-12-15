@@ -45,7 +45,7 @@ const organisation = {
   slogan: company.slogan,
   url: SITE_URL,
   logo: abs('logo.png'),
-  image: abs('assets/banners/home.jpg'),
+  image: abs('assets/banners/home-banner.jpg'),
   telephone: contact.call.display,
   email: contact.email.addresses,
   address: {
@@ -69,7 +69,7 @@ for (const page of pages) {
   const markup = render(data);
   const url = pageUrl(page);
   const navLabel = common.nav.find((n) => n.id === page.id)?.label ?? page.id;
-  const image = abs(content.banner?.src ?? content.hero?.image?.src ?? content.hero?.slides?.[0]?.image?.src ?? 'assets/banners/home.jpg');
+  const image = abs(content.banner?.src ?? content.hero?.image?.src ?? 'assets/banners/home-banner.jpg');
 
   const graph = [
     organisation,

@@ -1,4 +1,4 @@
-import SectionBanner from '../components/SectionBanner';
+import PhotoBanner from '../components/PhotoBanner';
 import OfferingGrid from '../components/OfferingGrid';
 import CtaStrip from '../components/CtaStrip';
 import type { Offering, ProductsContent } from '../types/content';
@@ -76,7 +76,7 @@ export default function Products({ products }: { products: ProductsContent }) {
   return (
     // pt-20: the banner starts below the fixed header, so none of it is covered
     <section id="products" aria-labelledby="products-title" className="bg-white pt-20">
-      <SectionBanner banner={products.banner} id="products-title" level="h1" eager />
+      <PhotoBanner hero={products.hero} id="products-title" variant={products.hero.variant} />
 
       <div className="container-site py-20 sm:py-28">
         <div className="grid gap-8 lg:grid-cols-12">

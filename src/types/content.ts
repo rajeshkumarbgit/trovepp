@@ -62,6 +62,7 @@ export interface Division {
   label: string;
   target: string;
   summary: string;
+  copy: string;
   items: string[];
 }
 
@@ -137,14 +138,9 @@ export interface CommonContent {
 
 export interface HomeContent {
   seo: Seo;
-  /** Home banner carousel: slides change every `interval` milliseconds */
-  hero: { interval: number; slides: PhotoHero[] };
-  points: {
-    title: string;
-    items: { icon: 'ownership' | 'repeatable' | 'leaders'; title: string; copy: string; link: Link }[];
-  };
-  approach: { steps: string[]; title: string; copy: string; link: Link };
+  hero: PhotoHero;
   eyebrow: string;
+  introTitle: string;
   intro: string;
   divisions: Division[];
   closing: Cta;
@@ -153,7 +149,7 @@ export interface HomeContent {
 export interface ProductsContent {
   seo: Seo;
   eyebrow: string;
-  banner: Banner;
+  hero: PhotoHero;
   intro: string;
   overview: {
     eyebrow: string;

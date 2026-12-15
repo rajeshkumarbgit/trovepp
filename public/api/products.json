@@ -5,21 +5,19 @@
     "keywords": "sales growth consulting, B2B sales consulting Coimbatore, dealer network expansion, distributor network development, sales team building, retail brand development, retail store network, Build Retail, Scale Up Sales, Trove P&P"
   },
   "eyebrow": "Products",
-  "banner": {
-    "src": "assets/banners/products-desktop.jpg",
-    "width": 1700,
-    "height": 900,
-    "alt": "A Trove P&P consultant reviewing plans on a tablet with a team in a warehouse",
-    "headline": [
-      "Building Businesses.",
-      "Enabling Growth.",
-      "Creating Experiences."
+  "hero": {
+    "image": {
+      "src": "assets/banners/products-banner.jpg",
+      "width": 1344,
+      "height": 756,
+      "alt": "Two Trove P&P team members in front of a warehouse where a team is loading boxes onto lorries"
+    },
+    "lines": [
+      "Structure Sales.",
+      "Expand Reach.",
+      "Scale Growth."
     ],
-    "mobile": {
-      "src": "assets/banners/products-mobile.jpg",
-      "width": 1080,
-      "height": 1350
-    }
+    "variant": "panel"
   },
   "intro": "The Products division brings together two complementary but distinct capabilities. Scale Up - Sales helps businesses build, strengthen and execute their sales operations. Build Retail creates and develops a retail chain brand with a considered product range and a consistent customer experience.",
   "overview": {

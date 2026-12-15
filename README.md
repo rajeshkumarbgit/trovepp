@@ -25,8 +25,8 @@ One page per menu item. The header marks the current page and shows scroll progr
 
 | Page | Content API | Content |
 |---|---|---|
-| `index.html` | `api/home.json` | Banner carousel (two photos with HTML headlines, on a timer and swipeable), three selling-point cards, Assess → Align → Engage strip, who we are + the two divisions, closing call to action |
-| `products.html` | `api/products.json` | Products banner, overview, comparison, Scale Up - Sales (`#scale-up-sales`), Build Retail (`#build-retail`) |
+| `index.html` | `api/home.json` | Banner (photo with HTML headline), who we are + the two divisions, closing call to action |
+| `products.html` | `api/products.json` | Banner (photo with HTML headline), overview, comparison, Scale Up - Sales (`#scale-up-sales`), Build Retail (`#build-retail`) |
 | `projects.html` | `api/projects.json` | Projects banner, introduction, engagement models, five core areas (`#area-…`) |
 | `people.html` | `api/people.json` | Banner (photo with HTML headline), intro, executive leadership profiles (`#team`, only those with `published: true`): a photo card with name, role and quote, then tagline, profile and areas of expertise |
 | `reach-us.html` | `api/contact.json` | Let's Connect: address, phone, emails, enquiry form, map |
@@ -60,33 +60,25 @@ blocks `style="…"` in static HTML, so never put a style attribute in markup th
 is rendered on page load. Stagger delays use `data-d="N"` instead (see `main.scss`).
 
 Banners always show the whole image (never cropped on any side or screen
-size). On Products and Projects the headlines are part of the images, so they are
-not repeated as text; a screen-reader-only heading carries them. Both have two
-versions of their artwork: `*-mobile.jpg` (portrait, up to 767px wide) and
-`*-desktop.jpg` (from 768px), switched with `banner.mobile` in `products.json` and
-`projects.json`.
+size). On Projects the headline is part of the image, so it is not repeated as
+text; a screen-reader-only heading carries it. It has two versions of the artwork:
+`projects-mobile.jpg` (portrait, up to 767px wide) and `projects-desktop.jpg`
+(from 768px), switched with `banner.mobile` in `projects.json`.
 
-The Home and People banners (`src/components/PhotoBanner.tsx`) are photos with no
+The Home, Products and People banners (`src/components/PhotoBanner.tsx`) are photos with no
 text in them; the headline lines (and optional button) come from `hero` in the
 page's JSON, one phrase per line with the last one bold.
 
-- Home is a carousel (`src/components/HeroCarousel.tsx`) of the slides in
-  `hero.slides`, changing every `hero.interval` ms (6000). Slide 1 is `home.jpg`
-  (1344×756, from `docs/home.png`) with `"variant": "panel"`: the text sits in a
-  green panel on the left from 1024px up. Slide 2 is `home-2.jpg` (1672×941, from
-  `docs/home2.png`) with `"variant": "wall"`: the text sits on the photo's own
-  dark-green left side. Add or reorder slides in the JSON; only the first
-  headline is the page's h1. Slides can be swiped (touch), dragged (mouse),
-  scrolled sideways (trackpad) or moved with the arrows, bar and arrow keys. The
-  timer pauses on mouse hover, keyboard focus, a background tab, the pause button
-  and when the visitor has reduced motion turned on.
+- Home (`home-banner.jpg`, 1672×941, from `docs/home2.png`, `"variant": "wall"`):
+  the text sits on the photo's own dark-green left side.
+- Products (`products-banner.jpg`, 1344×756, `"variant": "panel"`): the text sits
+  in a green panel on the left from 1024px up.
 - People (`people.jpg`, 1672×941, from `docs/people.png`): the text sits on the
   photo's dark-green wall (left 40%). A replacement photo needs the same empty area.
 - On smaller screens the text moves below the photo on a green band, so it never
   covers faces.
 
-Home links point at real sections: `projects.html#area-…`,
-`projects.html#engagement-models` and `reach-us.html#enquiry` (the form).
+The Home call to action links to `reach-us.html#enquiry` (the form).
 
 ## Editing content
 
@@ -100,7 +92,7 @@ After editing a JSON file, run `npm run build` again so the prerendered HTML
 
 - **People:** each entry in `members` of `people.json` has `published`. Profiles with
   `published: false` stay in the file but are not shown. To add one, fill in the
-  same fields as Surya Narayanan TV's entry, put the photo in `public/assets/people/`
+  same fields as TV Surya Narayanan's entry, put the photo in `public/assets/people/`
   and set `published: true`.
 - **Images:** banners in `public/assets/banners/`, portraits in `public/assets/people/`
 - **Enquiry form options:** `src/data/content.ts` (`enquiryInterests`). Keep this
@@ -132,7 +124,7 @@ businesses: calm, structured and confident. Copy is plain, assured and outcome-l
 - **Type:** Montserrat Regular (400) for headings and UI text, Montserrat
   SemiBold (600) for labels, buttons and emphasis, Source Serif 4 Regular (400)
   for reading text. The one exception is Montserrat Bold (700, `font-heavy`), used
-  only for the bold last line of the Home and People banner headlines so they
+  only for the bold last line of the photo banner headlines so they
   match the Products and Projects artwork. No italics. `font-bold` maps to 600,
   so no other weight can creep in.
 - **Text gold:** small gold text uses `brand-bronze` (`#7F6031`); `brand-gold`

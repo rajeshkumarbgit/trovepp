@@ -422,45 +422,6 @@ $stagger: calc(var(--d, 0) * 90ms);
   }
 }
 
-/* ---- Home banner carousel (HeroCarousel.tsx) ---- */
-.hero-viewport {
-  touch-action: pan-y; // vertical swipes still scroll the page
-}
-
-.hero-track {
-  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
-  will-change: transform;
-
-  &.is-dragging {
-    transition: none;
-    cursor: grabbing;
-    user-select: none;
-  }
-}
-
-.hero-progress {
-  animation: hero-progress var(--hero-interval, 6s) linear forwards;
-}
-
-@keyframes hero-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.hero-ctrl {
-  @apply flex h-9 w-9 items-center justify-center rounded-md font-display text-base text-brand-green transition-colors hover:bg-brand-green hover:text-white;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-track {
-    transition: none;
-  }
-}
-
 /* ---- Enquiry confirmation toast (EnquiryForm.tsx) ---- */
 .toast-in {
   animation: toast-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
